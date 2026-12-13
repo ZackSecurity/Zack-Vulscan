@@ -1,0 +1,23 @@
+# Generic fallback POCs (HTTP)
+# Run when an asset has no fingerprints, or no fingerprint matched any template.
+# One Nuclei template ID per line; lines starting with # are comments.
+# HTTP templates are used for both http:// and https:// assets.
+
+# Generic sensitive files / configuration exposure
+git-config
+svn-wc-db
+exposed-svn
+ds-store-file
+generic-env
+javascript-env
+next-js-config-file
+nuxtjs-config-file
+reactapp-env-js
+swagger-api
+docker-compose-config
+phpinfo-files
+
+# Generic directory / backup exposure
+directory-listing
+backup-directory-listing
+zip-backup-files

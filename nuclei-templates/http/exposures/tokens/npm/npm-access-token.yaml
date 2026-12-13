@@ -1,0 +1,57 @@
+id: npm-access-token
+
+info:
+  name: NPM Access Token (fine-grained)
+  author: DhiyaneshDK
+  severity: high
+  reference:
+    - https://github.com/praetorian-inc/noseyparker/blob/main/crates/noseyparker/data/default/builtin/rules/npm.yml
+    - https://docs.npmjs.com/about-access-tokens
+    - https://github.com/github/roadmap/issues/557
+    - https://github.blog/changelog/2022-12-06-limit-scope-of-npm-tokens-with-the-new-granular-access-tokens/
+  classification:
+    cwe-id: CWE-522,CWE-540
+    cpe: cpe:2.3:a:npmjs:npm:*:*:*:*:*:*:*:*
+  metadata:
+    verified: true
+    max-request: 1
+    vendor: npmjs
+    product: npm
+  tags: npm,token,exposure,vuln,third-party
+
+flow: http(1) && http(2)
+
+http:
+  - method: GET
+    path:
+      - "{{BaseURL}}"
+
+    matchers:
+      - type: regex
+        part: body
+        name: token
+        regex:
+          - "(npm_[A-Za-z0-9]{36})"
+        internal: true
+
+  - raw:
+      - |
+        @Host: https://registry.npmjs.org:443
+        GET /-/whoami HTTP/1.1
+        Host: registry.npmjs.org
+        Authorization: Bearer {{token}}
+
+    disable-path-automerge: true
+    matchers:
+      - type: dsl
+        dsl:
+          - 'status_code == 200'
+          - 'contains(body, "username")'
+          - 'contains(content_type, "application/json")'
+        condition: and
+
+    extractors:
+      - type: dsl
+        dsl:
+          - token
+# digest: 4a0a004730450220216236a03986877a9dd8546f1a418a6d7a2491f3512276f53387e45a1dea37d5022100ae175e6e4d7309b54b82f3141d2cfb5b96ff8bfbc72efd5923998cd5362cffae:922c64590222798bb761d5b6d8e72950

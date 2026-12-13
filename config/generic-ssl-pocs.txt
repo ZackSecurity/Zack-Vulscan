@@ -1,0 +1,13 @@
+# Generic fallback POCs (SSL/TLS)
+# Appended only for https:// assets to avoid TLS timeouts on HTTP targets.
+# One Nuclei template ID per line; lines starting with # are comments.
+
+expired-ssl
+self-signed-ssl
+deprecated-tls
+tls-version
+weak-cipher-suites
+insecure-cipher-suite-detect
+mismatched-ssl-certificate
+untrusted-root-certificate
+revoked-ssl-certificate

@@ -1,0 +1,38 @@
+# Generic fingerprint blacklist
+# Template matching skips these keywords during synonym expansion
+# (synonyms and the original keyword). Fingerprints in config/finger.yaml
+# are not removed, and Phase 1 asset detection and report labels are unaffected.
+blacklist:
+  # Common frontend frameworks
+  - jquery
+  - bootstrap
+
+  # Common languages and frameworks
+  - jsp
+  - php
+  - asp
+  - java
+  - python
+  - django
+  - flask
+  - node.js
+  - asp.net
+
+  # Common web servers
+  - nginx
+  - iis
+  - apache-web-server
+  - apache-http-server-centos
+
+  # Generic CMS / frameworks
+  - cms
+
+  # Operating systems
+  - Ubuntu-system
+  - windows
+  - linux
+
+  # Other generic components
+  - openssl
+  - Google-Webmaster-Platform
+  - MySQL
