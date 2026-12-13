@@ -131,6 +131,8 @@ https://example.com/app/
 
 A scheme is optional. When it is omitted, both HTTP and HTTPS are probed, and live results are deduplicated by their normalized URL.
 
+![image-20261213160150887](./assets/image-20261213160150887.png)
+
 ## How it works
 
 1. **Probe and fingerprint** — probe HTTP and HTTPS, collect favicon/TLS/title/header data, and evaluate precompiled fingerprint rules.
@@ -148,6 +150,8 @@ output/
 ```
 
 The HTML report is self-contained and includes raw request/response data for each finding. The XLSX report lists live assets, detected fingerprints, and TLS details. `log.txt` records scan diagnostics.
+
+![image-20261213161027430](./assets/image-20261213161027430.png)
 
 ## Configuration
 
